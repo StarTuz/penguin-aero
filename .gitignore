@@ -1,0 +1,25 @@
+# X-Plane Artifacts
+*.log
+Output/
+state.out
+cycle_dump.txt
+
+# System
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary
+*.bak
+*.tmp
+*_backup.acf

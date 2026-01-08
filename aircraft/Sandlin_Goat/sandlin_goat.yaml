@@ -1,0 +1,106 @@
+# Sandlin Goat 1 Glider - Complete Blind Test Build
+# Source: Wikipedia, M-Sandlin.info (open-source plans)
+# No reference ACF - built entirely from specifications
+
+name: Sandlin Goat 1
+icao: GOAT
+manufacturer: Mike Sandlin
+category: Ultralight Glider
+description: Open-source parasol wing glider from public domain plans
+
+# ACF path for dependency validation
+acf_path: /xplane/x-plane/X-Plane12/Aircraft/HS_Trident/Sandlin_Goat/Sandlin_Goat.acf
+
+# ============================================================
+# WEIGHTS (from Wikipedia specifications)
+# ============================================================
+weights:
+  empty_kg: 64      # 140 lb (includes emergency parachute)
+  mtow_kg: 136      # 300 lb gross weight
+  max_fuel_kg: 0    # Glider - no fuel
+
+# ============================================================
+# FUSELAGE (from specifications)
+# ============================================================
+fuselage:
+  length_m: 5.21    # 17.08 ft
+  diameter_m: 0.6   # Estimate - tube frame ~24in width
+  nose_taper: 0.2
+  tail_taper: 0.3
+
+# ============================================================
+# WINGS - Parasol wing (high-mounted)
+# Wing area: 174 sq ft = 16.2 m²
+# Wingspan: 36 ft = 11 m
+# Average chord: 174/36 = 4.83 ft = 1.47 m
+# ============================================================
+wings:
+  - name: Main Wing (Parasol)
+    semi_span_m: 5.5      # 36ft / 2 = 18ft = 5.5m each side
+    root_chord_m: 1.6     # Slightly wider at root
+    tip_chord_m: 1.3      # Tapered to tip
+    sweep_deg: 0.0        # No sweep
+    dihedral_deg: 5.0     # Typical for stability
+    incidence_deg: 3.0    # Positive for lift
+    position: [0.0, 1.5, 0.5]  # High parasol position (Y=1.5m above seat)
+    airfoil: NACA 4412    # Common glider airfoil
+
+# ============================================================
+# HORIZONTAL TAIL
+# ============================================================
+  - name: Horizontal Stabilizer
+    semi_span_m: 1.5
+    root_chord_m: 0.8
+    tip_chord_m: 0.6
+    sweep_deg: 0.0
+    dihedral_deg: 0.0
+    position: [0.0, 0.3, -4.5]  # Far aft at tail
+
+# ============================================================
+# VERTICAL TAIL
+# ============================================================
+  - name: Vertical Stabilizer
+    semi_span_m: 0.8      # Vertical height
+    root_chord_m: 0.7
+    tip_chord_m: 0.5
+    sweep_deg: 15.0
+    dihedral_deg: 90.0    # Vertical!
+    position: [0.0, 0.6, -4.8]
+
+# ============================================================
+# V-SPEEDS (from specifications)
+# Stall: 22 mph = 35 km/h = 19 kts
+# Vne: 45 mph = 72 km/h = 39 kts
+# ============================================================
+speeds:
+  vs0_kts: 19       # Stall speed (19 kn = 22 mph)
+  vs1_kts: 19       # Same for glider
+  vno_kts: 35       # Normal operating
+  vne_kts: 39       # Never exceed (45 mph)
+
+# ============================================================
+# ENGINES - NONE (Glider)
+# ============================================================
+engines: []
+
+# ============================================================
+# LANDING GEAR - Fixed monowheel
+# ============================================================
+landing_gear:
+  - name: Main Wheel
+    type: fixed
+    position: [0.0, -0.3, 0.2]
+    wheel_diameter_m: 0.41  # 16-inch wheelbarrow tire
+  - name: Nose Skid
+    type: skid
+    position: [0.0, -0.2, 1.5]
+  - name: Tail Skid
+    type: skid
+    position: [0.0, -0.1, -4.5]
+
+# ============================================================
+# ADDITIONAL Properties
+# ============================================================
+wing_loading_kg_m2: 8.4   # 1.7 lb/sq ft
+aspect_ratio: 7.45        # 36²/174
+construction: aluminum_tube_fabric

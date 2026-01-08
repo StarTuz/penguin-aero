@@ -1,0 +1,14 @@
+xflr5 v6.61
+
+ Calculated polar for: NACA 23012
+
+ 1 1 Reynolds number fixed          Mach number fixed         
+
+ xtrf =   1.000 (top)        1.000 (bottom)
+ Mach =   0.550     Re =     6.000 e 6     Ncrit =   9.000
+
+  alpha     CL        CD       CDp       Cm    Top Xtr Bot Xtr   Cpmin    Chinge    XCp    
+ ------- -------- --------- --------- -------- ------- ------- -------- --------- ---------
+   0.000   0.1708   0.00725   0.00145  -0.0123  0.2180  0.0674  -0.9142   0.0000   0.0000   0.0000   0.3186
+
+

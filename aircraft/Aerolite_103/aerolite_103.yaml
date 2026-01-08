@@ -1,0 +1,50 @@
+# Aero-Works Aerolite 103 - Simple Aircraft POC
+# This is a proof-of-concept to test the validated workflow
+
+name: Aero-Works Aerolite 103
+icao: ULTE
+manufacturer: Aero-Works
+category: Ultralight
+
+# Weight (values from Aerolite_103.acf)
+weights:
+  empty_kg: 124.7   # 275 lbs → kg
+  mtow_kg: 250.0    # 551 lbs → kg
+  max_fuel_kg: 19.0 # ~5 gallons
+
+# Fuselage (tube-and-fabric ultralight)
+fuselage:
+  length_m: 5.5
+  diameter_m: 0.8
+  nose_taper: 0.3
+  tail_taper: 0.3
+
+# Wings - From reference ACF:
+# _wing/0/_semilen_SEG = 3.14 ft
+# _wing/0/_Croot = 3.37 ft
+# _wing/0/_Ctip = 4.67 ft (tapered inverse - note: tip > root is unusual)
+# _wing/0/_part_y = 1.62 ft (above ground)
+# _wing/0/_part_z = -1.01 ft (aft of reference)
+wings:
+  - name: Main Wing
+    semi_span_m: 0.957   # 3.14 ft → m
+    root_chord_m: 1.027  # 3.37 ft → m
+    tip_chord_m: 1.423   # 4.67 ft → m (note: unusual taper)
+    sweep_deg: 0.0
+    dihedral_deg: 3.0
+    position: [0.0, 0.494, -0.308]  # [x, y, z] in meters
+
+# V-Speeds (typical ultralight)
+speeds:
+  vs0_kts: 24
+  vs1_kts: 28
+  vfe_kts: 50
+  vno_kts: 55
+  vne_kts: 63
+  vr_kts: 35
+
+# Engine - Single Rotax 503
+engines:
+  - name: Rotax 503
+    thrust_n: 1500  # ~337 lbf static thrust
+    position: [0.0, 1.0, 2.0]  # Tractor config, front

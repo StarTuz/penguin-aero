@@ -1,0 +1,211 @@
+# Hawker Siddeley Trident 2E Configuration
+# For use with acf_generator.py
+
+name: "Trident 2E"
+manufacturer: "Hawker Siddeley"
+studio: "HS_Trident Project"
+icao: "TRID"
+description: "Study-level HS.121 Trident 2E with Cat III autoland"
+
+dimensions:
+  length_m: 34.98
+  wingspan_m: 29.87
+  height_m: 8.23
+  diameter_m: 3.40  # Fuselage diameter
+
+# Fuselage configuration for automatic generation
+# Based on blueprint: length 3498cm = 34.98m
+fuselage:
+  length_m: 34.98
+  diameter_m: 3.40
+  nose_taper: 0.12   # 12% of length for nose cone (shorter, blunter nose)
+  tail_taper: 0.30   # 30% of length for tail cone (longer taper for rear-mounted engines)
+  cg_offset_m: 14.0  # CG is about 40% from nose (14m from 35m fuselage)
+
+weights:
+  empty_kg: 33500
+  max_fuel_kg: 22700
+  mtow_kg: 65090
+
+cg:
+  fwd_m: -0.6     # Forward CG limit from datum
+  aft_m: 0.9      # Aft CG limit
+  empty_m: 0.0    # Empty CG position
+
+speeds:
+  vso_kts: 98     # Stall dirty
+  vs_kts: 112     # Stall clean
+  vfe_kts: 210    # Max flaps extended
+  vno_kts: 320    # Normal operating
+  vne_kts: 380    # Never exceed
+  mmo: 0.88       # Max Mach
+
+viewpoint:
+  x_m: -0.5       # Left of centerline (pilot seat)
+  y_m: 2.5        # Above ground
+  z_m: -5.0       # Forward of CG
+
+# Wings configuration
+# X-Plane coordinates: X = lateral (+ = right), Y = vertical (+ = UP), Z = longitudinal (+ = forward)
+# Positions are relative to aircraft CG
+wings:
+  # Wing 0: Main wing (low-mid position on fuselage)
+  # Low wing placement: Y should be near bottom of fuselage (~1.2m above ground)
+  - name: "Main Wing"
+    semi_span_m: 14.93      # Half of 29.87m wingspan
+    root_chord_m: 6.10      # Root chord
+    tip_chord_m: 1.83       # Tip chord
+    sweep_deg: 35.0         # Leading edge sweep
+    dihedral_deg: 3.0       # Slight dihedral
+    incidence_root_deg: 2.0
+    incidence_tip_deg: 0.0
+    position: [0.0, 1.2, 0.0]  # Low wing on fuselage, at CG (Y=1.2m up from ground)
+    airfoil_root: "NACA_23012.afl"
+    airfoil_mid: "NACA_23011.afl"
+    airfoil_tip: "NACA_23009.afl"
+
+  # Wing 1: Horizontal Stabilizer (T-tail on top of V-stab)
+  # Position Y = 6.5m is at top of vertical stab
+  - name: "Horizontal Stab"
+    semi_span_m: 5.49
+    root_chord_m: 3.05
+    tip_chord_m: 1.22
+    sweep_deg: 30.0
+    dihedral_deg: 0.0
+    incidence_root_deg: 0.0
+    incidence_tip_deg: 0.0
+    position: [0.0, 6.5, -16.0]  # At top of V-stab, Y=6.5m up, Z=-16m aft
+    airfoil_root: "NACA_0012.afl"
+    airfoil_mid: "NACA_0012.afl"
+    airfoil_tip: "NACA_0012.afl"
+
+  # Wing 2: Vertical Stabilizer (fin)
+  # Base at rear fuselage, extends up to where H-stab attaches
+  - name: "Vertical Stab"
+    semi_span_m: 5.50       # Height from base to H-stab
+    root_chord_m: 5.50      # Root chord at fuselage
+    tip_chord_m: 2.20       # Tip chord at top
+    sweep_deg: 40.0
+    dihedral_deg: 90.0      # Vertical orientation
+    incidence_root_deg: 0.0
+    incidence_tip_deg: 0.0
+    position: [0.0, 1.7, -14.0]  # Base at fuselage top, Y=1.7m
+    airfoil_root: "NACA_0009.afl"
+    airfoil_mid: "NACA_0009.afl"
+    airfoil_tip: "NACA_0009.afl"
+
+# Engine configuration  
+# Engines are clustered at the rear fuselage, approximately z=-17 to -19m from CG
+engines:
+  # Engine 0: Left Spey 512 (mounted in fuselage side)
+  - name: "Spey 512 Left"
+    type: "JET"
+    thrust_n: 53200
+    tsfc: 0.018
+    bypass_ratio: 0.64
+    nacelle_length_m: 3.5
+    nacelle_diameter_m: 1.35
+    position: [-2.0, 0.8, -17.0]  # Left of center, lower rear fuselage
+
+  # Engine 1: Center Spey 512 (S-duct inlet at base of fin)
+  - name: "Spey 512 Center"
+    type: "JET"
+    thrust_n: 53200
+    tsfc: 0.018
+    bypass_ratio: 0.64
+    nacelle_length_m: 4.0
+    nacelle_diameter_m: 1.35
+    position: [0.0, 1.8, -18.5]  # Center, higher up in tail cone
+
+  # Engine 2: Right Spey 512 (mounted in fuselage side)
+  - name: "Spey 512 Right"
+    type: "JET"
+    thrust_n: 53200
+    tsfc: 0.018
+    bypass_ratio: 0.64
+    nacelle_length_m: 3.5
+    nacelle_diameter_m: 1.35
+    position: [2.0, 0.8, -17.0]  # Right of center, lower rear fuselage
+
+# Fuel tanks
+fuel_tanks:
+  - name: "Left Wing"
+    capacity_liters: 8182
+    position: [-7.0, 0.5, 0.0]
+
+  - name: "Right Wing"
+    capacity_liters: 8182
+    position: [7.0, 0.5, 0.0]
+
+  - name: "Center"
+    capacity_liters: 6818
+    position: [0.0, 0.0, 0.0]
+
+  - name: "Fin Tank"
+    capacity_liters: 1591
+    position: [0.0, 5.0, -14.0]
+
+# Control surfaces (for reference)
+controls:
+  ailerons:
+    span_pct: [0.20, 0.95]
+    chord_pct: 0.15
+    deflection_deg: 25.0
+  
+  elevators:
+    span_pct: [0.15, 0.95]
+    chord_pct: 0.25
+    deflection_up_deg: 15.0
+    deflection_down_deg: 25.0
+  
+  rudder:
+    chord_pct: 0.25
+    deflection_deg: 25.0
+  
+  flaps:
+    type: "double-slotted"
+    settings_deg: [0, 10, 20, 35]
+    max_speed_kts: 210
+  
+  slats:
+    type: "leading-edge"
+    span_pct: [0.0, 1.0]
+
+# Landing gear configuration
+# Nose gear forward at ~7m from CG, main gear aft at ~-2m
+landing_gear:
+  # Gear 0: Nose gear (twin wheels, forward retracting)
+  - name: "Nose Gear"
+    type: 2  # Dual lateral
+    position: [0.0, -1.3, 8.0]  # Forward of CG
+    tire_radius_m: 0.32
+    tire_width_m: 0.18
+    tire_psi: 120
+    leg_length_m: 1.4
+    retracts: true
+    has_brakes: false
+    retract_long_deg: 90  # Retracts forward into nose
+
+  # Gear 1: Left main (4-wheel bogie)
+  - name: "Left Main"
+    type: 4  # 2x2 truck
+    position: [-3.5, -1.8, -1.0]
+    tire_radius_m: 0.50
+    tire_width_m: 0.35
+    tire_psi: 180
+    leg_length_m: 1.8
+    retracts: true
+    has_brakes: true
+    retract_lat_deg: 90  # Retracts inward
+
+  # Gear 2: Right main (4-wheel bogie)
+  - name: "Right Main"
+    type: 4  # 2x2 truck
+    position: [3.5, -1.8, -1.0]
+    tire_radius_m: 0.50
+    tire_width_m: 0.35
+    tire_psi: 180
+    leg_length_m: 1.8
+    retracts: true
+    has_brakes: true
+    retract_lat_deg: -90  # Retracts inward (negative for right side)
