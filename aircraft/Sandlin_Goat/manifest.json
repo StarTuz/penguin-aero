@@ -1,0 +1,24 @@
+{
+  "aircraft_name": "Sandlin_Goat",
+  "acf_file": "Sandlin_Goat.acf",
+  "generated_at": "2026-04-06T22:35:45.308735",
+  "obj_files": [
+    "Sandlin_Goat_fuselage.obj",
+    "Sandlin_Goat_tail.obj",
+    "Sandlin_Goat_wing.obj"
+  ],
+  "textures": [
+    "Sandlin_Goat_fuselage_texture.png",
+    "Sandlin_Goat_texture.png"
+  ],
+  "airfoils": [
+    "NASA LS(1)-0421 (hi-lift).afl",
+    "Clark-Y (good propeller).afl",
+    "NACA 2412 (popular).afl",
+    "Flat Plate (very thin).afl",
+    "round strut.afl"
+  ],
+  "sounds": [],
+  "plugins": [],
+  "total_size_bytes": 2737796
+}

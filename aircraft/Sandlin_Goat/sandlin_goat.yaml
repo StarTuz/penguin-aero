@@ -6,10 +6,11 @@ name: Sandlin Goat 1
 icao: GOAT
 manufacturer: Mike Sandlin
 category: Ultralight Glider
+status: validation-passing benchmark
 description: Open-source parasol wing glider from public domain plans
 
-# ACF path for dependency validation
-acf_path: /xplane/x-plane/X-Plane12/Aircraft/HS_Trident/Sandlin_Goat/Sandlin_Goat.acf
+# Canonical repo-local ACF path for dependency validation
+acf_path: aircraft/Sandlin_Goat/Sandlin_Goat.acf
 
 # ============================================================
 # WEIGHTS (from Wikipedia specifications)
@@ -79,7 +80,7 @@ speeds:
   vne_kts: 39       # Never exceed (45 mph)
 
 # ============================================================
-# ENGINES - NONE (Glider)
+# ENGINES - NONE (Glider benchmark target)
 # ============================================================
 engines: []
 

@@ -1,0 +1,125 @@
+{
+  "root": "aircraft/Sandlin_Goat/Sandlin_Goat.acf",
+  "summary": {
+    "root": "aircraft/Sandlin_Goat/Sandlin_Goat.acf",
+    "total_nodes": 11,
+    "total_missing": 0,
+    "valid": true,
+    "by_type": {
+      "acf": {
+        "count": 1,
+        "missing": 0,
+        "size": 1020618
+      },
+      "airfoil": {
+        "count": 5,
+        "missing": 0,
+        "size": 150497
+      },
+      "obj": {
+        "count": 3,
+        "missing": 0,
+        "size": 4105
+      },
+      "texture": {
+        "count": 2,
+        "missing": 0,
+        "size": 1713073
+      }
+    }
+  },
+  "nodes": {
+    "aircraft/Sandlin_Goat/Sandlin_Goat.acf": {
+      "path": "aircraft/Sandlin_Goat/Sandlin_Goat.acf",
+      "node_type": "acf",
+      "exists": true,
+      "size_bytes": 1020618,
+      "dependencies": [
+        "aircraft/Sandlin_Goat/objects/NASA LS(1)-0421 (hi-lift).afl",
+        "aircraft/Sandlin_Goat/objects/Clark-Y (good propeller).afl",
+        "aircraft/Sandlin_Goat/Sandlin_Goat_fuselage.obj",
+        "aircraft/Sandlin_Goat/Sandlin_Goat_tail.obj",
+        "aircraft/Sandlin_Goat/Sandlin_Goat_wing.obj",
+        "aircraft/Sandlin_Goat/objects/NACA 2412 (popular).afl",
+        "aircraft/Sandlin_Goat/objects/Flat Plate (very thin).afl",
+        "aircraft/Sandlin_Goat/objects/round strut.afl"
+      ]
+    },
+    "aircraft/Sandlin_Goat/objects/NASA LS(1)-0421 (hi-lift).afl": {
+      "path": "aircraft/Sandlin_Goat/objects/NASA LS(1)-0421 (hi-lift).afl",
+      "node_type": "airfoil",
+      "exists": true,
+      "size_bytes": 12808,
+      "dependencies": []
+    },
+    "aircraft/Sandlin_Goat/objects/Clark-Y (good propeller).afl": {
+      "path": "aircraft/Sandlin_Goat/objects/Clark-Y (good propeller).afl",
+      "node_type": "airfoil",
+      "exists": true,
+      "size_bytes": 12808,
+      "dependencies": []
+    },
+    "aircraft/Sandlin_Goat/Sandlin_Goat_fuselage.obj": {
+      "path": "aircraft/Sandlin_Goat/Sandlin_Goat_fuselage.obj",
+      "node_type": "obj",
+      "exists": true,
+      "size_bytes": 1551,
+      "dependencies": [
+        "/home/startux/Code/HS_Trident/aircraft/Sandlin_Goat/Sandlin_Goat_fuselage_texture.png"
+      ]
+    },
+    "aircraft/Sandlin_Goat/Sandlin_Goat_tail.obj": {
+      "path": "aircraft/Sandlin_Goat/Sandlin_Goat_tail.obj",
+      "node_type": "obj",
+      "exists": true,
+      "size_bytes": 1057,
+      "dependencies": [
+        "/home/startux/Code/HS_Trident/aircraft/Sandlin_Goat/Sandlin_Goat_texture.png"
+      ]
+    },
+    "aircraft/Sandlin_Goat/Sandlin_Goat_wing.obj": {
+      "path": "aircraft/Sandlin_Goat/Sandlin_Goat_wing.obj",
+      "node_type": "obj",
+      "exists": true,
+      "size_bytes": 1497,
+      "dependencies": [
+        "/home/startux/Code/HS_Trident/aircraft/Sandlin_Goat/Sandlin_Goat_texture.png"
+      ]
+    },
+    "aircraft/Sandlin_Goat/objects/NACA 2412 (popular).afl": {
+      "path": "aircraft/Sandlin_Goat/objects/NACA 2412 (popular).afl",
+      "node_type": "airfoil",
+      "exists": true,
+      "size_bytes": 99267,
+      "dependencies": []
+    },
+    "aircraft/Sandlin_Goat/objects/Flat Plate (very thin).afl": {
+      "path": "aircraft/Sandlin_Goat/objects/Flat Plate (very thin).afl",
+      "node_type": "airfoil",
+      "exists": true,
+      "size_bytes": 12807,
+      "dependencies": []
+    },
+    "aircraft/Sandlin_Goat/objects/round strut.afl": {
+      "path": "aircraft/Sandlin_Goat/objects/round strut.afl",
+      "node_type": "airfoil",
+      "exists": true,
+      "size_bytes": 12807,
+      "dependencies": []
+    },
+    "/home/startux/Code/HS_Trident/aircraft/Sandlin_Goat/Sandlin_Goat_fuselage_texture.png": {
+      "path": "/home/startux/Code/HS_Trident/aircraft/Sandlin_Goat/Sandlin_Goat_fuselage_texture.png",
+      "node_type": "texture",
+      "exists": true,
+      "size_bytes": 958063,
+      "dependencies": []
+    },
+    "/home/startux/Code/HS_Trident/aircraft/Sandlin_Goat/Sandlin_Goat_texture.png": {
+      "path": "/home/startux/Code/HS_Trident/aircraft/Sandlin_Goat/Sandlin_Goat_texture.png",
+      "node_type": "texture",
+      "exists": true,
+      "size_bytes": 755010,
+      "dependencies": []
+    }
+  }
+}

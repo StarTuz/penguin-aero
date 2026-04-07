@@ -1,0 +1,75 @@
+I
+800
+OBJ
+
+# Sandlin Goat 1 - Fuselage
+# X-Plane OBJ8 Format - VALIDATED
+
+TEXTURE Sandlin_Goat_fuselage_texture.png
+
+# POINT_COUNTS: vertices lines lights indices
+POINT_COUNTS 15 0 0 36
+
+# Vertices: x y z  nx ny nz  s t
+VT  0.000  0.000  2.600   0.000  0.000  1.000  0.50 0.00
+VT  0.300  0.000  2.000   1.000  0.000  0.000  0.60 0.10
+VT -0.300  0.000  2.000  -1.000  0.000  0.000  0.40 0.10
+VT  0.000  0.500  2.000   0.000  1.000  0.000  0.50 0.10
+VT  0.300  0.000  1.000   1.000  0.000  0.000  0.60 0.30
+VT -0.300  0.000  1.000  -1.000  0.000  0.000  0.40 0.30
+VT  0.300  0.800  1.000   1.000  0.500  0.000  0.60 0.30
+VT -0.300  0.800  1.000  -1.000  0.500  0.000  0.40 0.30
+VT  0.300  0.000  0.000   1.000  0.000  0.000  0.60 0.50
+VT -0.300  0.000  0.000  -1.000  0.000  0.000  0.40 0.50
+VT  0.300  0.600  0.000   1.000  0.500  0.000  0.60 0.50
+VT -0.300  0.600  0.000  -1.000  0.500  0.000  0.40 0.50
+VT  0.150  0.300 -2.000   1.000  0.000  0.000  0.55 0.80
+VT -0.150  0.300 -2.000  -1.000  0.000  0.000  0.45 0.80
+VT  0.000  0.300 -2.600   0.000  0.000 -1.000  0.50 1.00
+
+# Triangles (offset=0, count=36 indices = 12 triangles)
+TRIS 0 36
+
+# Nose cone (3 triangles = 9 indices)
+IDX 0
+IDX 1
+IDX 3
+IDX 0
+IDX 3
+IDX 2
+IDX 0
+IDX 2
+IDX 1
+
+# Nose to cockpit sides (3 triangles = 9 indices)
+IDX 1
+IDX 4
+IDX 6
+IDX 2
+IDX 7
+IDX 5
+IDX 3
+IDX 6
+IDX 7
+
+# Cockpit to main body (3 triangles = 9 indices)
+IDX 4
+IDX 8
+IDX 10
+IDX 5
+IDX 11
+IDX 9
+IDX 6
+IDX 10
+IDX 11
+
+# Tail section (3 triangles = 9 indices)
+IDX 8
+IDX 12
+IDX 10
+IDX 9
+IDX 11
+IDX 13
+IDX 12
+IDX 14
+IDX 13

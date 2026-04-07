@@ -1,0 +1,68 @@
+I
+800
+OBJ
+
+# Sandlin Goat 1 - Main Wing (Parasol)
+# X-Plane OBJ8 Format - VALIDATED
+
+TEXTURE Sandlin_Goat_texture.png
+
+# POINT_COUNTS: vertices lines lights indices
+POINT_COUNTS 16 0 0 24
+
+# Left wing vertices
+VT -0.200  1.500  0.800   0.000  1.000  0.000  0.00 0.00
+VT -0.200  1.500 -0.800   0.000  1.000  0.000  0.00 1.00
+VT -5.500  1.700  0.650   0.000  1.000  0.000  1.00 0.00
+VT -5.500  1.700 -0.650   0.000  1.000  0.000  1.00 1.00
+
+# Right wing vertices
+VT  0.200  1.500  0.800   0.000  1.000  0.000  0.00 0.00
+VT  0.200  1.500 -0.800   0.000  1.000  0.000  0.00 1.00
+VT  5.500  1.700  0.650   0.000  1.000  0.000  1.00 0.00
+VT  5.500  1.700 -0.650   0.000  1.000  0.000  1.00 1.00
+
+# Bottom surface (slightly lower Y)
+VT -0.200  1.480  0.800   0.000 -1.000  0.000  0.00 0.00
+VT -0.200  1.480 -0.800   0.000 -1.000  0.000  0.00 1.00
+VT -5.500  1.680  0.650   0.000 -1.000  0.000  1.00 0.00
+VT -5.500  1.680 -0.650   0.000 -1.000  0.000  1.00 1.00
+VT  0.200  1.480  0.800   0.000 -1.000  0.000  0.00 0.00
+VT  0.200  1.480 -0.800   0.000 -1.000  0.000  0.00 1.00
+VT  5.500  1.680  0.650   0.000 -1.000  0.000  1.00 0.00
+VT  5.500  1.680 -0.650   0.000 -1.000  0.000  1.00 1.00
+
+# Triangles (8 triangles = 24 indices)
+TRIS 0 24
+
+# Left wing top (2 tris)
+IDX 0
+IDX 2
+IDX 3
+IDX 0
+IDX 3
+IDX 1
+
+# Right wing top (2 tris)
+IDX 4
+IDX 5
+IDX 7
+IDX 4
+IDX 7
+IDX 6
+
+# Left wing bottom (2 tris)
+IDX 8
+IDX 11
+IDX 10
+IDX 8
+IDX 9
+IDX 11
+
+# Right wing bottom (2 tris)
+IDX 12
+IDX 14
+IDX 15
+IDX 12
+IDX 15
+IDX 13

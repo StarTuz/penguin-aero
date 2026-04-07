@@ -1,0 +1,52 @@
+I
+800
+OBJ
+
+# Sandlin Goat 1 - Tail Surfaces
+# X-Plane OBJ8 Format - VALIDATED
+
+TEXTURE Sandlin_Goat_texture.png
+
+# POINT_COUNTS: vertices lines lights indices
+POINT_COUNTS 10 0 0 18
+
+# Horizontal stabilizer vertices
+VT -1.500  0.300 -4.100   0.000  1.000  0.000  0.00 0.00
+VT -1.500  0.300 -4.700   0.000  1.000  0.000  0.00 1.00
+VT  0.000  0.300 -4.000   0.000  1.000  0.000  0.50 0.00
+VT  0.000  0.300 -4.800   0.000  1.000  0.000  0.50 1.00
+VT  1.500  0.300 -4.100   0.000  1.000  0.000  1.00 0.00
+VT  1.500  0.300 -4.700   0.000  1.000  0.000  1.00 1.00
+
+# Vertical stabilizer vertices  
+VT  0.000  0.300 -4.600   1.000  0.000  0.000  0.00 0.00
+VT  0.000  0.300 -5.000   1.000  0.000  0.000  0.00 1.00
+VT  0.000  1.100 -4.500   1.000  0.000  0.000  1.00 0.00
+VT  0.000  1.100 -4.900   1.000  0.000  0.000  1.00 1.00
+
+# Triangles (6 triangles = 18 indices)
+TRIS 0 18
+
+# Horiz stab left (2 tris)
+IDX 0
+IDX 2
+IDX 3
+IDX 0
+IDX 3
+IDX 1
+
+# Horiz stab right (2 tris)
+IDX 2
+IDX 4
+IDX 5
+IDX 2
+IDX 5
+IDX 3
+
+# Vert stab (2 tris)
+IDX 6
+IDX 8
+IDX 9
+IDX 6
+IDX 9
+IDX 7

@@ -1,0 +1,133 @@
+{
+    "project": "Sandlin Goat",
+    "version": "1.0.0",
+    "status": "VALIDATION-PASSING BENCHMARK",
+    "metadata": {
+        "manufacturer": "Mike Sandlin",
+        "model": "Sandlin Goat 1",
+        "callsign": "N-GOAT",
+        "year": 2003,
+        "class": "Glider"
+    },
+    "benchmark": {
+        "canonical_acf": "aircraft/Sandlin_Goat/Sandlin_Goat.acf",
+        "notes": [
+            "This repo-local package is the authoritative benchmark for validation and tooling.",
+            "Legacy ACF variants remain for forensic comparison only."
+        ]
+    },
+    "physical_geometry": {
+        "empty_weight_lb": 141.0,
+        "max_weight_lb": 300.0,
+        "reference_cg_ft": -6.0,
+        "radii_of_gyration": {
+            "pitch": 4.5,
+            "roll": 5.0,
+            "yaw": 5.0
+        }
+    },
+    "flight_envelope": {
+        "vso_kts": 19.0,
+        "vs_kts": 19.0,
+        "vno_kts": 35.0,
+        "vne_kts": 39.0,
+        "va_kts": 28.0
+    },
+    "control_geometry": {
+        "pitch": {
+            "up_deg": 25,
+            "down_deg": 20,
+            "chord_ratio": 0.50
+        },
+        "roll": {
+            "up_deg": 20,
+            "down_deg": 20,
+            "chord_ratio": 0.25
+        },
+        "yaw": {
+            "left_deg": 30,
+            "right_deg": 30,
+            "chord_ratio": 0.40
+        }
+    },
+    "hooks": {
+        "tow": {
+            "long": 5.0,
+            "vert": 0.0
+        },
+        "winch": {
+            "long": 0.0,
+            "vert": -1.0
+        }
+    },
+    "airfoils": {
+        "wing": "NACA_4412.afl",
+        "h_stab": "NACA_0012.afl",
+        "v_stab": "NACA_0012.afl"
+    },
+    "governance": {
+        "zones": {
+            "RED": {
+                "description": "Physical Geometry & Topology (No-Go)",
+                "patterns": [
+                    "_geo_xyz",
+                    "_wing_xyz",
+                    "_body_xyz",
+                    "_pnt_xyz",
+                    "_ailn",
+                    "_elev",
+                    "_rudd",
+                    "_pitc",
+                    "_roll",
+                    "_yaw",
+                    "_flap",
+                    "_travel",
+                    "_ratio",
+                    "_cratR",
+                    "_cratT",
+                    "_dn",
+                    "_up",
+                    "_lf",
+                    "_rt",
+                    "_semilen_SEG",
+                    "_Croot",
+                    "_Ctip",
+                    "_sweep_design",
+                    "_dihed_design",
+                    "_part_x",
+                    "_part_y",
+                    "_part_z",
+                    "_incidence"
+                ],
+                "authority": "Plane Maker GUI",
+                "access": "READ-ONLY"
+            },
+            "YELLOW": {
+                "description": "Audit-Required Parameters",
+                "patterns": [
+                    "_weight",
+                    "_cg",
+                    "_afl",
+                    "_v_speed",
+                    "_m_empty",
+                    "_stall",
+                    "_cruise",
+                    "_ne_speed"
+                ],
+                "authority": "Ollama Auditor",
+                "access": "CONDITIONAL (Blueprint Match)"
+            },
+            "GREEN": {
+                "description": "Safe Tuning Zones",
+                "patterns": [
+                    "_payload",
+                    "_dataref",
+                    "_viewpoint",
+                    "_instrument"
+                ],
+                "authority": "Engineering AI",
+                "access": "WRITE"
+            }
+        }
+    }
+}
