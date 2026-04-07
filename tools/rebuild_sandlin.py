@@ -15,7 +15,7 @@ import os
 from pathlib import Path
 
 TEMPLATE_ACF = "/xplane/x-plane/X-Plane12/Aircraft/Laminar Research/Schleicher ASK 21/ASK21.acf"
-OUTPUT_ACF = "/xplane/x-plane/X-Plane12/Aircraft/HS_Trident/Sandlin_Goat/Sandlin_Goat_glider.acf"
+OUTPUT_ACF = "/xplane/x-plane/X-Plane12/Aircraft/HS_Trident/Sandlin_Goat/Sandlin_Goat.acf"
 
 # Sandlin Specs (Imperial for X-Plane)
 # Main Wing: 36ft span (18ft semi), 5ft chord. Pos: 0, 5, -6
@@ -28,97 +28,76 @@ def rebuild():
     
     new_lines = []
     
-    # Sections to keep/map
-    # We will keep header/global props
-    # We will FILTER OUT existing _wing/* and _body/* and _gear/* to replace them cleanly
-    # EXCEPT we might want to keep some "glider" defaults? 
-    # No, safer to remove specific geometry sections and append new ones.
+    # 1. Strip all existing geometry and engine related properties
+    # We want a clean slate for wings, bodies, weights, and engines
+    skip_prefixes = [
+        'P _wing/', 'P _body/', 'P _gear/', 'P _obja/', 'P _slid/', 'P _sbrk/',
+        'P acf/_num_engn', 'P acf/_num_prop', 'P acf/_is_glider',
+        'P acf/_Vne_kts', 'P acf/_Vso_kts', 'P acf/_Vs_kts', 'P acf/_Vno_kts',
+        'P acf/_weight_empty', 'P acf/_weight_max', 'P acf/_r_gyr'
+    ]
     
-    # However, X-Plane text format is effectively a list of properties.
-    # Order matters for sections.
-    
-    skip_sections = ['_wing/', '_body/', '_gear/', '_obja/', '_slid/', '_sbrk/']
-    
-    # 1. Pass through all global properties, skip geometry
     for line in lines:
-        is_geometry = any(s in line for s in skip_sections)
-        if not is_geometry:
+        if not any(line.startswith(p) for p in skip_prefixes):
             new_lines.append(line)
             
-    # 2. Append NEW Geometry
+    # 2. Inject PURE GLIDER Core Properties
+    new_lines.append("P acf/_is_glider 1\n")
+    new_lines.append("P acf/_num_engn 0\n")
+    new_lines.append("P acf/_num_prop 0\n")
     
-    # --- BODIES ---
-    # Single fuselage
-    new_lines.append("P _body/0/_descrip fuselage\n")
-    new_lines.append("P _body/0/_bot_s1 0.0\n")
-    new_lines.append("P _body/0/_bot_s2 1.0\n") 
-    new_lines.append("P _body/0/_bot_t1 0.0\n")
-    new_lines.append("P _body/0/_bot_t2 1.0\n")
-    # Basic tube shape
-    for i in range(20):
-        new_lines.append(f"P _body/0/_geo_xyz/0,{i},0 -0.5\n") # Width
-        new_lines.append(f"P _body/0/_geo_xyz/0,{i},1 0.0\n") # Height (bottom)
-        new_lines.append(f"P _body/0/_geo_xyz/0,{i},2 {2.0 - i}\n") # Length
-        new_lines.append(f"P _body/0/_geo_xyz/1,{i},0 0.5\n") # Width
-        new_lines.append(f"P _body/0/_geo_xyz/1,{i},1 2.0\n") # Height (top)
-        new_lines.append(f"P _body/0/_geo_xyz/1,{i},2 {2.0 - i}\n") # Length
-
-    # --- WINGS ---
+    # 3. Inject Speeds (Sandlin Specs)
+    new_lines.append("P acf/_Vso_kts 19.0\n")
+    new_lines.append("P acf/_Vs_kts 19.0\n")
+    new_lines.append("P acf/_Vno_kts 35.0\n")
+    new_lines.append("P acf/_Vne_kts 39.0\n")
     
-    # Wing 0: Main Wing
-    prefix = "_wing/0/"
-    new_lines.append(f"P {prefix}_descrip Main Wing\n")
-    new_lines.append(f"P {prefix}_semilen_SEG 18.04\n") # 18ft semi-span
-    new_lines.append(f"P {prefix}_Croot 5.25\n")
-    new_lines.append(f"P {prefix}_Ctip 4.25\n")
-    new_lines.append(f"P {prefix}_part_x 0.0\n")
-    new_lines.append(f"P {prefix}_part_y 5.0\n") # 5ft up (Parasol)
-    new_lines.append(f"P {prefix}_part_z -6.0\n") # 6ft back
-    new_lines.append(f"P {prefix}_dihed1 3.0\n")
-    new_lines.append(f"P {prefix}_sweep_design 0.0\n")
-    new_lines.append(f"P {prefix}_incidence 2.0\n")
-    new_lines.append(f"P {prefix}_afl_file_1 NACA 4412.afl\n") # Standard glider airfoil
-    new_lines.append(f"P {prefix}_afl_file_2 NACA 4412.afl\n")
-    new_lines.append(f"P {prefix}_els 10\n") # 10 elements
+    # 4. Inject Weights (Imperial)
+    new_lines.append("P acf/_weight_empty 141.0\n")
+    new_lines.append("P acf/_weight_max 300.0\n")
+    new_lines.append("P acf/_r_gyr_pitch 4.5\n")
+    new_lines.append("P acf/_r_gyr_roll 5.0\n")
+    new_lines.append("P acf/_r_gyr_yaw 5.0\n")
 
+    # 5. Inject Geometry (Sandlin Goat)
+    # Wing 0: Main Wing (Parasol)
+    new_lines.append("P _wing/0/_descrip Main Wing\n")
+    new_lines.append("P _wing/0/_semilen_SEG 18.0\n")
+    new_lines.append("P _wing/0/_Croot 5.0\n")
+    new_lines.append("P _wing/0/_Ctip 5.0\n")
+    new_lines.append("P _wing/0/_part_y 5.0\n") # 5ft Up
+    new_lines.append("P _wing/0/_part_z -6.0\n") # 6ft Back
+    new_lines.append("P _wing/0/_afl_file_1 NACA 4412.afl\n")
+    new_lines.append("P _wing/0/_afl_file_2 NACA 4412.afl\n")
+    
     # Wing 1: H-Stab
-    prefix = "_wing/1/"
-    new_lines.append(f"P {prefix}_descrip H-Stab\n")
-    new_lines.append(f"P {prefix}_semilen_SEG 5.0\n") # 10ft span
-    new_lines.append(f"P {prefix}_Croot 2.6\n")
-    new_lines.append(f"P {prefix}_Ctip 2.0\n")
-    new_lines.append(f"P {prefix}_part_x 0.0\n")
-    new_lines.append(f"P {prefix}_part_y 3.0\n")
-    new_lines.append(f"P {prefix}_part_z -14.5\n")
-    new_lines.append(f"P {prefix}_dihed1 0.0\n")
-    new_lines.append(f"P {prefix}_afl_file_1 NACA 0009.afl\n")
-    new_lines.append(f"P {prefix}_els 5\n")
-
+    new_lines.append("P _wing/1/_descrip H-Stab\n")
+    new_lines.append("P _wing/1/_semilen_SEG 5.0\n")
+    new_lines.append("P _wing/1/_Croot 2.6\n")
+    new_lines.append("P _wing/1/_part_z -14.5\n")
+    
     # Wing 2: V-Stab
-    prefix = "_wing/2/"
-    new_lines.append(f"P {prefix}_descrip V-Stab\n")
-    new_lines.append(f"P {prefix}_semilen_SEG 2.6\n") # 5ft high
-    new_lines.append(f"P {prefix}_Croot 2.3\n")
-    new_lines.append(f"P {prefix}_Ctip 1.6\n")
-    new_lines.append(f"P {prefix}_part_x 0.0\n")
-    new_lines.append(f"P {prefix}_part_y 4.0\n")
-    new_lines.append(f"P {prefix}_part_z -15.4\n")
-    new_lines.append(f"P {prefix}_dihed1 90.0\n") # Vertical
-    new_lines.append(f"P {prefix}_afl_file_1 NACA 0009.afl\n")
-    new_lines.append(f"P {prefix}_els 5\n")
+    new_lines.append("P _wing/2/_descrip V-Stab\n")
+    new_lines.append("P _wing/2/_semilen_SEG 2.6\n")
+    new_lines.append("P _wing/2/_dihed1 90.0\n")
+    new_lines.append("P _wing/2/_part_z -15.4\n")
 
-    # --- GEAR ---
-    # Simple tricycle
-    for i in range(3):
-        prefix = f"_gear/{i}/"
-        new_lines.append(f"P {prefix}_gear_x {0.0 if i==0 else (-2.0 if i==1 else 2.0)}\n") # Nose, Left, Right
-        new_lines.append(f"P {prefix}_gear_y -2.0\n")
-        new_lines.append(f"P {prefix}_gear_z { -5.0 if i==0 else -8.0}\n")
-        new_lines.append(f"P {prefix}_tire_r 0.5\n")
-        new_lines.append(f"P {prefix}_gear_type 0\n") # Wheel
+    # 6. Append OBJ Attachments (Sections)
+    # This ensures they are there upon loading
+    new_lines.append("P _obja/0/_file Sandlin_Goat_fuselage.obj\n")
+    new_lines.append("P _obja/1/_file Sandlin_Goat_wing.obj\n")
+    new_lines.append("P _obja/1/_xyz/1 5.0\n")
+    new_lines.append("P _obja/1/_xyz/2 -6.0\n")
+    new_lines.append("P _obja/2/_file Sandlin_Goat_tail.obj\n")
 
     with open(OUTPUT_ACF, 'w') as f:
         f.writelines(new_lines)
+    
+    print(f"✅ SUCCESS: Created clean Glider ACF at {OUTPUT_ACF}")
+    print("   - Base: ASK 21 (Laminar Glider Template)")
+    print("   - Engines: 0 (Pure Glider Strategy)")
+    print("   - Speeds: Vne=39, Vso=19")
+    print("   - Weights: 141 lbs")
     
     print(f"Created: {OUTPUT_ACF}")
     print("Base: ASK 21 Glider")
