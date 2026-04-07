@@ -1,182 +1,119 @@
-# HS Trident X-Plane 12 Project
+# HS_Trident Project Status
 
-> **Mission**: Build a study-level Hawker Siddeley Trident 2E for X-Plane 12 with 1% accuracy to published performance data.
+## Executive Summary
 
-## Project Status: Architecture Pivot
+HS_Trident is now an **X-Plane aircraft development tooling project**.
 
-**Date**: 2026-01-05
+The repository started as a Trident-focused aircraft effort, then evolved through repeated validation failures, recovery work, and proof-of-concept builds into something more useful: a platform for helping small teams build good complex aircraft much faster with agentic workflows.
 
-We are pivoting from ad-hoc Python scripting to a properly engineered, knowledge-grounded approach.
+The main success criterion is now:
 
----
+> **Reduce aircraft development time from traditional multi-year effort to a more manageable months-scale workflow, while maintaining a strong quality bar and avoiding unsafe automation.**
 
-## Phase 1: What We Built (Completed)
+## Current Project Identity
 
-### Automation Toolchain
+- **Primary mission**: build tools for accelerated X-Plane aircraft creation
+- **Primary users**: small teams and agent-assisted workflows
+- **Primary output**: validated aircraft packages, workflows, and supporting tooling
+- **Primary differentiator**: modern agents can move fast without losing guardrails
 
-| Tool | Purpose | Status |
-|------|---------|--------|
-| `acf_patcher.py` | YAML → ACF patching | ✅ Working, 1218 patches |
-| `naca_to_afl.py` | Airfoil generation | ✅ Working |
-| `dxf_parser.py` | Blueprint extraction | ✅ New |
-| `acf_generator.py` | Plane Maker guide | ✅ Working |
+## Why The Shift Happened
 
-### ACF Components Generated
+The project originally emphasized a single study-level Trident simulation. In practice, the more valuable work emerged in the supporting infrastructure:
 
-- Fuselage: 10-section tube with nose/tail taper
-- 3 Engine nacelles: Cylindrical bodies for Spey 512s
-- 3 Wings: Main wing + T-tail (H-stab, V-stab)
-- 3 Landing gear: Tricycle with bogies
-- V-speeds, weights, fuel tanks
+- schema-aware ACF tooling
+- dependency validation
+- governance and guardrails
+- asset and artifact checks
+- reference-grounded workflows
+- repeatable recovery/debugging processes
 
-### Resources Acquired
+Sandlin Goat proved that this infrastructure can turn a messy situation into a workable aircraft package and a reusable workflow. That proof of concept matters more strategically than the individual airframe.
 
-- Blueprint SVG/DXF (the-blueprints.com)
-- DH121 Technical Manuals (Vol 1-3, ~170MB)
-- Flight Manual, Operations Manual
-- Trident 2E brochure
+## Current Strategic Framing
 
-### Lua Systems (Skeleton)
+### 1. Tooling First
 
-- `autoland_sep5.lua` - Smiths SEP5 autoland
-- `electrical_system.lua` - Triplex electrical
-- `doppler_nav.lua` - Doppler navigation
-- `main.lua` - Plugin framework
+The repo should be evaluated primarily by how well it helps produce aircraft quickly and safely.
 
----
+### 2. Very Good Before Study Level
 
-## Phase 2: What Went Wrong (Lessons Learned)
+The immediate target is not full study-level simulation for every project. The immediate target is:
 
-### ❌ Problem 1: Hallucinated Property Names
+- solid aircraft packages
+- coherent geometry and assets
+- valid dependencies
+- reasonable systems and behaviors
+- fast iteration
 
-We guessed ACF property names without validation:
+Study-level depth can be layered on later where justified.
 
-- `_throtmax_FWD` → Wrong! Correct: `_thrust_max_limit`
-- `_fuel/{i}/_tank_rat` → Wrong! Correct: `acf/_tank_rat/{i}`
+### 3. Agent-Native Workflow
 
-**No guardrails** = AI can invent properties that don't exist.
+The project should make it easy for modern agents to:
 
-### ❌ Problem 2: Coordinate System Confusion
+- read structured specs
+- generate safe starting points
+- validate edits before they land
+- reason from references instead of guessing
+- operate with audit trails and explicit constraints
 
-Wing Y position set to **-0.5m** (negative) placed wings underground!
+## What Exists Today
 
-- X-Plane: Y+ = UP, Y- = DOWN
-- We had no reference to validate against.
+### Tooling
 
-### ❌ Problem 3: No Ground Truth
+The repository already contains meaningful building blocks for the platform:
 
-We never fully parsed the ACF format. We grep'd fragments from example files but didn't build a complete understanding.
+- schema extraction and schema-driven validation
+- dependency validation for aircraft artifacts
+- CI/pipeline orchestration
+- ACF patching and inspection tools
+- geometry visualization
+- knowledge-base support
+- governance and auditing experiments
 
-### ❌ Problem 4: Trial-and-Error Development
+### Aircraft Workspaces
 
-Workflow was:
+- **Sandlin_Goat**: proof of concept, recovery testbed, and first validation-passing benchmark
+- **Trident_2E**: flagship complex-aircraft target and research anchor
+- **Aerolite_103**: supporting reference/example material
 
-1. Guess a property name
-2. Patch ACF
-3. Open Plane Maker
-4. See if it worked
-5. Debug when it didn't
+### Documentation
 
-This is fragile and doesn't scale.
+The docs folder contains both:
 
----
+- active process and architecture material
+- historical crisis notes, meeting transcripts, and post-mortems
 
-## Phase 3: The New Vision
+Not every document reflects the current top-level direction. The canonical direction is now defined by the top-level docs plus `docs/PROJECT_DIRECTION.md`.
 
-### Building an AI Aerospace Development System
+The canonical product workflow for turning that direction into a repeatable aircraft-production process is defined in `docs/PENGUIN_AERO_MVP_WORKFLOW.md`.
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                  KNOWLEDGE-GROUNDED ARCHITECTURE             │
-├─────────────────────────────────────────────────────────────┤
-│                                                              │
-│  📚 KNOWLEDGE BASE (RAG)                                     │
-│  ├── Complete X-Plane documentation                         │
-│  ├── Parsed ACF schemas from working aircraft               │
-│  ├── Trident technical manuals (indexed)                    │
-│  ├── Dataref/command references                             │
-│  └── Validated property lists                               │
-│                                                              │
-│  🛡️ GUARDRAILS                                               │
-│  ├── Schema validation (reject unknown properties)          │
-│  ├── Range checking (coordinate bounds)                     │
-│  ├── Cross-reference against known-good aircraft            │
-│  └── Diff tool to compare outputs                           │
-│                                                              │
-│  🤖 AI THAT QUERIES, NOT GUESSES                            │
-│  └── Every property comes from knowledge base               │
-│                                                              │
-│  👤 USER-FRIENDLY                                            │
-│  └── Non-coder can build aircraft with guidance             │
-│                                                              │
-└─────────────────────────────────────────────────────────────┘
-```
+## Repo Interpretation Rules
 
----
+Future contributors and agents should interpret the repository this way:
 
-## Phase 4: Next Steps
+- **Do** optimize for reusable tooling
+- **Do** use aircraft as testbeds and demonstrations
+- **Do** preserve validation and auditability
+- **Do** bias toward workflows that reduce time-to-aircraft
+- **Do not** assume the Trident is the only or primary product
+- **Do not** optimize exclusively for study-level fidelity at the expense of momentum
+- **Do not** bypass guardrails for short-term convenience
 
-### Immediate (Schema Extraction)
+## Near-Term Priorities
 
-- [ ] Parse Zibo 737 ACF → extract complete property schema
-- [ ] Parse Cessna 172 ACF → validate schema
-- [ ] Build typed schema definition
-- [ ] Create property validator
+1. Preserve Sandlin Goat as a truthful validation-passing benchmark
+2. Tighten the end-to-end aircraft generation workflow
+3. Make tool entry points and expected usage more explicit
+4. Separate historical documents from active guidance more clearly
+5. Normalize aircraft maturity/status markers across the repo
+6. Use Trident as a complex-aircraft target for the tooling stack
 
-### Short-term (RAG System)
+## Working Definition Of Success
 
-- [ ] Index X-Plane documentation
-- [ ] Index Trident technical manuals
-- [ ] Build queryable knowledge base
-- [ ] Create validation layer
+We should be able to credibly say:
 
-### Medium-term (Proper Tools)
+> We built a tooling workflow that lets a small team create a complex X-Plane aircraft in months rather than years, at a very good quality level, using modern agentic methods with strong validation.
 
-- [ ] Schema-validated ACF generator (Go or Rust)
-- [ ] Diff tool (compare against known-good)
-- [ ] Preview/visualization capability
-- [ ] User-friendly CLI
-
----
-
-## Repository Structure
-
-```
-/home/startux/Code/HS_Trident/
-├── aircraft/Trident_2E/
-│   ├── trident_2e.yaml      # Aircraft configuration
-│   └── *.md                 # Guides
-├── airfoils/
-│   └── *.afl                # Generated airfoils
-├── plugins/systems/
-│   ├── main.lua             # Plugin framework
-│   ├── autoland_sep5.lua    # Smiths autoland
-│   ├── electrical_system.lua
-│   └── doppler_nav.lua
-├── research/
-│   └── planemaker_reference.md
-├── tools/
-│   ├── acf_patcher.py       # Current patcher
-│   ├── naca_to_afl.py       # Airfoil generator
-│   ├── dxf_parser.py        # Blueprint parser
-│   └── acf_generator.py     # Plane Maker guide
-└── Trident/
-    ├── DH121-*.pdf          # Technical manuals
-    ├── *.svg, *.dxf         # Blueprints
-    └── Flight manuals
-```
-
----
-
-## Key Insight
-
-> "Why would I bring up Jaana Dogan?"
-
-Because proper engineering means:
-
-- **Knowledge-grounded** AI (RAG, not hallucination)
-- **Validated schemas** (guardrails)
-- **Clean architecture** (not ad-hoc scripts)
-- **Developer experience** (works for non-coders)
-
-We're pivoting to build this right.
+That is the current north star.

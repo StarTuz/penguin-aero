@@ -1,143 +1,103 @@
-# Hawker Siddeley Trident for X-Plane 12
+# HS_Trident
 
-A study-level simulation of the Hawker Siddeley Trident, the world's first trijet airliner with Cat III autoland capability.
+Tooling for accelerated X-Plane aircraft development with modern agentic workflows.
 
-## Project Status
+## What This Project Is
 
-| Phase | Status | Description |
-|-------|--------|-------------|
-| 1. Research | ✅ Complete | Specifications, manuals, systems architecture |
-| 2. Flight Model | ✅ Complete | Airfoils, Plane Maker config, engine specs |
-| 3. Systems | ✅ Complete | Triplex HYD/ELEC, fuel, autoland, Doppler |
-| 4. 3D/Cockpit | ⏳ Pending | External model, instruments |
-| 5. Validation | ⏳ Pending | Performance tuning to 1% accuracy |
+This repository is now primarily a **tooling platform** for building X-Plane aircraft faster, more safely, and with less manual trial-and-error.
 
-## Variants
+The core objective is:
 
-| Variant | Status | Key Differences |
-|---------|--------|-----------------|
-| **Trident 2E** | 🔄 Base Model | Spey 512, 98ft span, fin tank |
-| Trident 1E | ⏳ Planned | Spey 511, 95ft span |
-| Trident 1C | ⏳ Planned | Spey 505, leading-edge droops |
-| Trident 3B | ⏳ Planned | Stretched +16ft, RB.162 booster |
-| Super 3B | ⏳ Planned | Extended range (CAAC) |
+> **Create very good complex aircraft in months, not years, by combining structured blueprints, validation layers, and agent-friendly automation.**
 
-## Features Implemented
+This is **not** currently a study-level single-aircraft project, even though the repository began that way.
 
-### Flight Model
+## Current Position
 
-- NACA 23012 airfoil with Cl/Cd data
-- 35° swept wing configuration
-- Spey 512 engine specifications (53.2 kN each)
+- **Primary product**: tooling, validation, generation, and workflow infrastructure
+- **Primary domain**: X-Plane aircraft development
+- **Primary workflow**: agent-assisted, reference-grounded, validation-first iteration
+- **Quality target**: very good complex aircraft delivered quickly, with study-level fidelity as an optional later phase
 
-### Systems (Lua)
+## Role Of The Aircraft In This Repo
 
-- **Triplex Hydraulic** - 3× 3000 PSI engine-driven systems
-- **Triplex Electrical** - 3× AC generators + battery backup
-- **Fuel System** - 4-tank with fin gravity transfer & crossfeed
-- **Smiths SEP5 Autoland** - Cat III with 2:1 voting
-- **Doppler Navigation** - Period-accurate groundspeed/drift
+- **Sandlin Goat**: proof of concept for the workflow, validators, governance rules, and artifact handling
+- **Trident**: flagship complex-aircraft target and research/reference case, not the sole identity of the repo
+- **Future aircraft**: expected. The tools should generalize beyond any one airframe
 
-### Autoland Capability
+## What We Are Building
 
-- Triple ILS receivers with voting
-- Dual radio altimeters
-- 5 phases: Armed → Approach → Flare → Touchdown → Rollout
-- Cat IIIB certified when all triplex systems operational
+The platform is converging on four capabilities:
 
-## Directory Structure
+1. **Blueprint to aircraft skeleton**
+   Generate a safe starting package from structured inputs, references, and constraints.
+2. **Agent-safe validation**
+   Prevent hallucinated properties, bad dependencies, unsafe edits, and invalid asset layouts.
+3. **Reference-grounded development**
+   Turn manuals, specs, and existing aircraft data into structured, queryable build inputs.
+4. **Fast iteration loops**
+   Generate, validate, visualize, diff, and refine aircraft packages quickly.
 
-```
+## Repo Structure
+
+```text
 HS_Trident/
 ├── README.md
-├── aircraft/
-│   └── Trident_2E/
-│       ├── config.md           # Dimensions, weights, V-speeds
-│       └── planemaker_guide.md # Step-by-step ACF creation
-├── airfoils/
-│   ├── README.md               # Cl/Cd data, AFL setup
-│   └── naca23012.dat           # UIUC coordinates
-├── plugins/systems/
-│   ├── main.lua                # Init & datarefs
-│   ├── hydraulic_system.lua    # Triplex HYD
-│   ├── electrical_system.lua   # Triplex ELEC
-│   ├── fuel_system.lua         # 4-tank fuel
-│   ├── autoland_sep5.lua       # Cat III autoland
-│   └── doppler_nav.lua         # Doppler nav
-├── research/
-│   ├── trident_specifications.md
-│   ├── systems_architecture.md
-│   ├── engine_specifications.md
-│   ├── variant_differences.md
-│   ├── manuals_catalog.md
-│   └── resource_acquisition.md
-└── Trident/                    # Acquired PDF manuals (~460MB)
+├── PROJECT_STATUS.md
+├── docs/                     # Direction, process, post-mortems, meeting notes
+├── tools/                    # Validators, generators, pipeline scripts, auditors
+├── aircraft/                 # Proof-of-concept and target aircraft workspaces
+│   ├── Sandlin_Goat/         # Workflow proof of concept
+│   ├── Trident_2E/           # Complex-aircraft target and reference config
+│   └── Aerolite_103/         # Supporting reference assets
+├── airfoils/                 # Shared airfoil assets and conversion inputs
+├── plugins/                  # Aircraft/system plugin experiments
+├── research/                 # Extracted specifications and technical notes
+└── Trident/                  # Acquired manuals and source reference material
 ```
 
-## Getting Started
+## Important Reading Order
 
-### 1. Create ACF File
+If you are returning to the repo after time away, start here:
 
-Follow `aircraft/Trident_2E/planemaker_guide.md` to create the base aircraft in X-Plane Plane Maker.
+1. `README.md`
+2. `PROJECT_STATUS.md`
+3. `docs/PROJECT_DIRECTION.md`
+4. `docs/PENGUIN_AERO_MVP_WORKFLOW.md`
 
-### 2. Install Systems Plugin
+Then move into the specific tool or aircraft area you are working on.
 
-Copy `plugins/systems/` to your aircraft folder and configure for SASL or FlyWithLua.
+If the task involves Blender-assisted visual work, also read:
 
-### 3. Test Flight
+5. `docs/BLENDER_MCP_WORKFLOW.md`
 
-- Start with engines running
-- Verify hydraulic pressure (3× 3000 PSI)
-- Test autoland on ILS approach
+## Current Tooling Themes
 
-## Technical Documentation
+- ACF schema extraction and validation
+- Dependency validation for aircraft packages
+- Governance rules for agent edits
+- Geometry visualization
+- Asset manifest and dependency graph support
+- Knowledge-base driven reference workflows
 
-| Document | Purpose |
-|----------|---------|
-| [config.md](aircraft/Trident_2E/config.md) | All aircraft dimensions, weights, performance |
-| [systems_architecture.md](research/systems_architecture.md) | Triplex diagrams, autoland logic |
-| [engine_specifications.md](research/engine_specifications.md) | Spey 505/511/512 + RB.162 specs |
-| [planemaker_guide.md](aircraft/Trident_2E/planemaker_guide.md) | Step-by-step Plane Maker setup |
+## Guidance For Future Agents And Contributors
 
-## Performance Targets (1% Accuracy)
+- Treat **tooling** as the main product.
+- Treat aircraft directories as **testbeds, proofs of concept, and targets**.
+- Do not silently steer the repo back into a single-aircraft-only identity.
+- Prefer reusable workflows over one-off aircraft hacks.
+- Preserve validation and auditability even when optimizing for speed.
 
-| Parameter | Target | Source |
-|-----------|--------|--------|
-| Cruise Mach | 0.88 ±0.009 | Published |
-| MTOW | 143,500 lb ±1,435 | Published |
-| Stall Speed | 112 kts ±1 | Estimated |
-| Takeoff Distance | 8,900 ft ±89 | Published |
+## Penguin Aero
 
-## Acquired Resources
+If Sandlin Goat succeeds as a credible shipped proof point, the operational identity behind this workflow is **Penguin Aero**.
 
-### Manuals
+The company/product thesis is:
 
-- Trident I OPS Manual Vol 1 (351 pages)
-- DH121-1E Crew's Notes (3 volumes, ~1,450 pages)
-- 2E/3B Marketing Brochures
+> a small digital aviation company can create very good X-Plane aircraft in months by using an agent-native, validation-first development pipeline.
 
-### Sounds
+The canonical process definition for that thesis lives in `docs/PENGUIN_AERO_MVP_WORKFLOW.md`.
 
-- Benoit Plamondon Spey 511 packs (FlightSim.com) - needs conversion
+## Historical Context
 
-## Next Steps
-
-1. Create ACF in Plane Maker
-2. Test basic flight stability
-3. Tune BET for Mach 0.88 cruise
-4. Create 3D external model
-5. Build period-accurate cockpit
-6. Validate against published data
-
-## License
-
-TBD
-
-## Credits
-
-- Research: BEA Operations Manual, DM Flight Sim community
-- Sound: Benoit Plamondon (planned)
-- Development: HS_Trident Project
-
----
-*Project started: January 2026*
+Older documents may still speak in terms of a Trident-first or study-level-aircraft mission. Those files remain valuable as historical context, research material, or post-mortem evidence, but they should not override the current direction described in the top-level docs.
