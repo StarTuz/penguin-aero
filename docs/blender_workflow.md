@@ -2,6 +2,8 @@
 
 ## Track 2: Blender → X-Plane Pipeline
 
+For the repo-local Codex to Blender MCP workflow, see `docs/BLENDER_MCP_WORKFLOW.md`.
+
 ---
 
 ## Installation
